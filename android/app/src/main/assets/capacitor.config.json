@@ -1,0 +1,9 @@
+{
+	"appId": "id.skdcpns.cat",
+	"appName": "CAT SKD CPNS",
+	"webDir": "www",
+	"backgroundColor": "#F3F5FB",
+	"android": {
+		"allowMixedContent": false
+	}
+}

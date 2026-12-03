@@ -1,0 +1,20 @@
+{
+  "name": "cat-skd-cpns",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulasi Tryout SKD CPNS — CAT Interaktif (Android)",
+  "scripts": {
+    "sync": "cap sync android",
+    "open": "cap open android",
+    "icons": "capacitor-assets generate --android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.6.3"
+  }
+}

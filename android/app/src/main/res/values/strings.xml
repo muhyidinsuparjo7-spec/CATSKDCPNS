@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CAT SKD CPNS</string>
+    <string name="title_activity_main">CAT SKD CPNS</string>
+    <string name="package_name">id.skdcpns.cat</string>
+    <string name="custom_url_scheme">id.skdcpns.cat</string>
+</resources>

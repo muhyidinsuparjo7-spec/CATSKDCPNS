@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="id" class="antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4F5BD5" />
+  <title>Simulasi Tryout SKD CPNS — CAT Interaktif</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (bobot 400, 500, 600, 700, 800) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ===================================================================== */
+    /* VARIABEL CSS UTAMA (MODE TERANG DEFAULT)                              */
+    /* ===================================================================== */
+    :root {
+      --bg-page: #F3F5FB;
+      --bg-card: #FFFFFF;
+      --text-primary: #1B1F3B;
+      --text-secondary: #5F6585;
+      --color-primary: #4F5BD5;
+      --color-primary-soft: #E9ECFB;
+      --border-color: #E1E5F2;
+      --color-warning: #B77B1E;
+      --bg-warning-soft: #FDF1DD;
+      --color-error: #D6453D;
+      --bg-error-soft: #FCE6E4;
+      --text-on-primary: #FFFFFF;
+      --color-success: #0E9F7E;
+      --bg-success-soft: #E5F6F2;
+
+      /* Warna Kategori (Aksen & Label) */
+      --cat-gabungan: #6B5CE7;
+      --cat-gabungan-soft: #EFEBFD;
+      --cat-twk: #E5604D;
+      --cat-twk-soft: #FCEAE7;
+      --cat-tiu: #2F7FE0;
+      --cat-tiu-soft: #E6F1FC;
+      --cat-tkp: #0E9F7E;
+      --cat-tkp-soft: #E5F6F2;
+    }
+
+    /* ===================================================================== */
+    /* MODE GELAP OTOMATIS MENGIKUTI PENGATURAN PERANGKAT                    */
+    /* ===================================================================== */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-page: #0E1224;
+        --bg-card: #171C34;
+        --text-primary: #E8EAF8;
+        --text-secondary: #9AA0C4;
+        --color-primary: #8B93FF;
+        --color-primary-soft: #222954;
+        --border-color: #272E50;
+        --color-warning: #F2B35A;
+        --bg-warning-soft: #3A3120;
+        --color-error: #FF8A82;
+        --bg-error-soft: #3C2226;
+        --text-on-primary: #10142A;
+        --color-success: #2BC49E;
+        --bg-success-soft: #16362F;
+
+        --cat-gabungan: #9A8FF5;
+        --cat-gabungan-soft: #26214D;
+        --cat-twk: #F08575;
+        --cat-twk-soft: #3D2322;
+        --cat-tiu: #66A8F5;
+        --cat-tiu-soft: #1B2E4B;
+        --cat-tkp: #2BC49E;
+        --cat-tkp-soft: #16362F;
+      }
+    }
+
+    /* ===================================================================== */
+    /* MODE GELAP MANUAL VIA TOGGLE                                          */
+    /* ===================================================================== */
+    :root[data-theme="dark"] {
+      --bg-page: #0E1224;
+      --bg-card: #171C34;
+      --text-primary: #E8EAF8;
+      --text-secondary: #9AA0C4;
+      --color-primary: #8B93FF;
+      --color-primary-soft: #222954;
+      --border-color: #272E50;
+      --color-warning: #F2B35A;
+      --bg-warning-soft: #3A3120;
+      --color-error: #FF8A82;
+      --bg-error-soft: #3C2226;
+      --text-on-primary: #10142A;
+      --color-success: #2BC49E;
+      --bg-success-soft: #16362F;
+
+      --cat-gabungan: #9A8FF5;
+      --cat-gabungan-soft: #26214D;
+      --cat-twk: #F08575;
+      --cat-twk-soft: #3D2322;
+      --cat-tiu: #66A8F5;
+      --cat-tiu-soft: #1B2E4B;
+      --cat-tkp: #2BC49E;
+      --cat-tkp-soft: #16362F;
+    }
+
+    /* ===================================================================== */
+    /* ATURAN TIPOGRAFI & DASAR HALAMAN                                      */
+    /* ===================================================================== */
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.6;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .typo-h1 {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .typo-h2 {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .question-prose {
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.6;
+      max-width: 75ch;
+    }
+    @media (min-width: 640px) {
+      .question-prose {
+        font-size: 18px;
+      }
+    }
+
+    .option-prose {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    .text-caption {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .tabular-figure {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+
+    .surface-soft {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+    }
+
+    .text-main {
+      color: var(--text-primary);
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    .btn-primary-solid {
+      background-color: var(--color-primary);
+      color: var(--text-on-primary);
+      font-size: 15px;
+      font-weight: 700;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary-solid:hover {
+      opacity: 0.92;
+    }
+    .btn-primary-solid:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary-outline {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      font-size: 15px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-secondary-outline:hover {
+      background-color: var(--color-primary-soft);
+      border-color: var(--color-primary);
+    }
+
+    .input-field {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-color);
+      font-size: 16px;
+      font-weight: 400;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px var(--color-primary-soft);
+    }
+
+    /* Kartu Paket Modern */
+    .package-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      animation: pkgRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .package-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 36px -14px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+        .package-card .arrow-slide { transition: transform 0.2s ease; }
+    .package-card .start-btn:hover .arrow-slide { transform: translateX(4px); }
+    .package-card .cta-chip { transition: background-color 0.2s ease, color 0.2s ease; }
+    .package-card:hover .cta-chip { background-color: var(--accent); color: #fff; }
+    .package-feature .glow {
+      position: absolute; pointer-events: none; border-radius: 9999px; filter: blur(2px);
+    }
+    @keyframes pkgRise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .package-card { animation: none; transition: none; }
+      .package-card:hover { transform: none; }
+    }
+
+    /* Custom Scrollbar Halus */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 9999px;
+    }
+
+
+
+    /* ===================================================================== */
+    /* HEADER MODERN (STATIS, TIDAK IKUT SCROLL)                             */
+    /* ===================================================================== */
+    .hero-header {
+      position: relative; z-index: 30; color: #fff;
+      background: linear-gradient(120deg, #3B46C4 0%, #5B4FE0 55%, #2F7FE0 100%);
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 18px 36px -22px rgba(59,70,196,.7);
+    }
+    :root[data-theme="dark"] .hero-header { background: linear-gradient(120deg, #2A3190 0%, #40379B 55%, #1E57A3 100%); }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .hero-header { background: linear-gradient(120deg, #2A3190 0%, #40379B 55%, #1E57A3 100%); }
+    }
+    .hero-deco { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+    .hero-deco::before {
+      content: ""; position: absolute; width: 280px; height: 280px; right: -70px; top: -150px;
+      border-radius: 9999px; background: rgba(255,255,255,.12);
+    }
+    .hero-deco::after {
+      content: ""; position: absolute; inset: 0; opacity: .16;
+      background-image: radial-gradient(#fff 1.2px, transparent 1.2px); background-size: 22px 22px;
+      -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000 100%);
+              mask-image: linear-gradient(100deg, transparent 35%, #000 100%);
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .brand-logo {
+      width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0; padding: 7px;
+      display: flex; align-items: center; justify-content: center;
+      background: #fff; border: 1px solid rgba(255,255,255,.6);
+      box-shadow: 0 8px 18px -8px rgba(0,0,0,.4);
+    }
+    .brand-title, .brand-tag, .brand-sub { font-family: "Sora", "Plus Jakarta Sans", system-ui, sans-serif; }
+    .brand-title { font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: #fff; }
+    .brand-tag {
+      display: inline-block; vertical-align: middle; position: relative; top: -1px; margin-left: 8px; padding: 2px 8px;
+      border-radius: 6px; font-size: 10px; font-weight: 800; letter-spacing: .08em;
+      color: #3B46C4; background: #fff;
+    }
+    .brand-sub { display: flex; align-items: center; gap: 7px; margin-top: 3px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,.85); }
+    .live-dot { width: 7px; height: 7px; border-radius: 9999px; background: #5EEAD4; position: relative; flex-shrink: 0; }
+    .live-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 9999px; border: 1.5px solid #5EEAD4; opacity: 0; animation: livePing 2s ease-out infinite; }
+    @keyframes livePing { 0% { transform: scale(.5); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
+    .subtes-strip { display: none; align-items: center; gap: 8px; }
+    @media (min-width: 1024px) { .subtes-strip { display: inline-flex; } }
+    .subtes-strip span {
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 9999px;
+      font-size: 12.5px; font-weight: 700; color: #fff;
+      background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28);
+    }
+    .subtes-strip i { width: 8px; height: 8px; border-radius: 9999px; display: inline-block; }
+    .hero-header #theme-toggle-btn { border-radius: 9999px; }
+
+    /* Timer ujian tetap terlihat walau halaman di-scroll */
+    #header-timer-box.flex {
+      position: fixed; z-index: 60; top: 12px;
+      right: calc(max(0px, (100vw - 72rem) / 2) + 1rem + 56px);
+      box-shadow: 0 10px 24px -10px rgba(0,0,0,.35);
+    }
+    @media (min-width: 640px) {
+      #header-timer-box.flex { right: calc(max(0px, (100vw - 72rem) / 2) + 1.5rem + 56px); top: 14px; }
+    }
+    @media (max-width: 639px) {
+      body.in-exam .brand-text { display: none; }
+      #view-result .typo-h1 { font-size: 22px; }
+    }
+
+    /* Panel navigasi nomor: di HP jadi lembar bawah (bottom sheet) agar tidak perlu scroll */
+    #sheet-backdrop { display: none; position: fixed; inset: 0; z-index: 44; background: rgba(0,0,0,.45); }
+    #sheet-backdrop.show { display: block; }
+    #sheet-fab {
+      display: none; position: fixed; right: 16px; bottom: 16px; z-index: 40;
+      align-items: center; gap: 8px; padding: 12px 18px; border-radius: 9999px;
+      font-size: 14px; font-weight: 700; color: var(--text-on-primary); background: var(--color-primary);
+      box-shadow: 0 14px 28px -10px rgba(59,70,196,.65);
+    }
+    @keyframes sheetUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @media (max-width: 1023px) {
+      #exam-aside, #review-aside { display: none; }
+      #exam-aside.sheet-open, #review-aside.sheet-open {
+        display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+        max-height: 80vh; overflow-y: auto; border-radius: 24px 24px 0 0;
+        box-shadow: 0 -24px 48px -20px rgba(0,0,0,.45); animation: sheetUp .22s ease-out;
+      }
+      body.in-exam #sheet-fab, body.in-review #sheet-fab { display: flex; }
+      body.sheet-is-open #sheet-fab { display: none; }
+      body.in-exam main, body.in-review main { padding-bottom: 5.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .live-dot::after { animation: none; } }
+  
+    /* Teks soal, opsi, dan pembahasan rata kanan-kiri */
+    .question-prose, .option-prose, .explain-prose {
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- TOP BAR / HEADER UTAMA                                                -->
+  <!-- ===================================================================== -->
+  <header class="hero-header">
+    <div class="hero-deco"></div>
+    <div class="hero-inner max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-3">
+      <!-- Brand / Judul Aplikasi -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="brand-logo">
+          <img src="data:image/png;base64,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" alt="Logo Simulasi SKD CPNS CAT" class="w-full h-full object-contain" style="width:100%;height:100%;object-fit:contain;display:block;" />
+        </div>
+        <div class="brand-text min-w-0">
+          <span class="brand-title block text-[16px] sm:text-[19px] truncate"><span class="sm:hidden">SKD CPNS</span><span class="hidden sm:inline">Simulasi SKD CPNS</span><span class="brand-tag">CAT</span></span>
+          <span class="brand-sub"><span class="live-dot"></span><span class="truncate"><span class="sm:hidden">Siap tembus SKD</span><span class="hidden sm:inline">Siap tembus SKD CPNS 2026</span></span></span>
+        </div>
+      </div>
+
+      <!-- Kanan Header: Timer & Toggle Tema -->
+      <div class="flex items-center gap-3">
+        <!-- Timer Badge (Hanya muncul saat ujian berlangsung) -->
+        <div id="header-timer-box" class="hidden items-center gap-2 px-4 py-2 rounded-xl border text-base sm:text-lg tabular-figure" style="background-color: var(--color-primary-soft); border-color: var(--color-primary); color: var(--color-primary);">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          <span id="timer-display">00:00</span>
+        </div>
+
+        <!-- Menu Pengguna (muncul di halaman pilih paket) -->
+        <div id="user-menu" class="relative hidden">
+          <button id="user-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-2 sm:gap-2.5 pl-1.5 pr-1.5 sm:pr-3 py-1.5 rounded-full border transition-colors hover:opacity-90" style="background-color: var(--bg-page); border-color: var(--border-color);">
+            <span id="user-avatar-initials" class="w-8 h-8 rounded-full flex items-center justify-center text-[13px] font-extrabold shrink-0" style="background-color: var(--color-primary); color: var(--text-on-primary);">PS</span>
+            <span id="user-display-name" class="hidden sm:block max-w-[120px] truncate text-[14px] font-semibold text-main">Peserta</span>
+            <svg class="w-4 h-4 text-muted hidden sm:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="user-menu-panel" class="hidden absolute right-0 mt-2 w-64 rounded-2xl border shadow-xl p-2 z-40" style="background-color: var(--bg-card); border-color: var(--border-color);">
+            <div class="px-3 py-2.5">
+              <p class="text-[13px] text-muted">Username</p>
+              <p id="user-display-email" class="text-[14px] font-semibold text-main truncate">username</p>
+              <p class="mt-2 inline-flex items-center gap-2 text-[12px] font-semibold px-2.5 py-1 rounded-full" style="background-color: var(--bg-success-soft); color: var(--color-success);">
+                <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--color-success);"></span>
+                <span id="total-available-packages" class="tabular-figure">5 Paket CAT</span>
+              </p>
+            </div>
+            <div class="my-1 border-t" style="border-color: var(--border-color);"></div>
+            <button id="logout-btn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[14px] font-semibold text-left transition-colors hover:opacity-80" style="color: var(--color-error);">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+              <span>Ganti akun</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tombol Toggle Tema Terang / Gelap -->
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          title="Ubah Tema Tampilan"
+          aria-label="Ubah Tema Tampilan"
+          class="p-2.5 rounded-xl border transition-colors"
+          style="background-color: var(--bg-page); border-color: var(--border-color); color: var(--text-primary);"
+        >
+          <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" />
+            <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <svg id="icon-moon" class="w-5 h-5 block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- KONTEN UTAMA (SPA VIEWS)                                              -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- 1. HALAMAN LOGIN -->
+    <section id="view-login" class="max-w-md mx-auto mt-4 sm:mt-10">
+      <div class="surface-card rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="text-center mb-7">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background-color: var(--color-primary-soft); color: var(--color-primary);">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <h1 class="typo-h1 text-main">Masuk Peserta Tryout</h1>
+          <p class="text-muted mt-2">
+            Masukkan username dan password Anda untuk memulai simulasi ujian.
+          </p>
+        </div>
+
+        <form id="login-form" class="space-y-5" novalidate>
+          <div>
+            <label for="input-username" class="block text-[15px] font-semibold mb-2 text-main">Username</label>
+            <input
+              id="input-username"
+              type="text"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="Masukkan username"
+              required
+              class="input-field w-full px-4 py-3.5 rounded-xl transition-all"
+            />
+          </div>
+
+          <div>
+            <label for="input-password" class="block text-[15px] font-semibold mb-2 text-main">Password</label>
+            <div class="relative">
+              <input
+                id="input-password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Masukkan password"
+                required
+                class="input-field w-full pl-4 pr-12 py-3.5 rounded-xl transition-all"
+              />
+              <button
+                id="toggle-password"
+                type="button"
+                aria-label="Tampilkan password"
+                aria-pressed="false"
+                class="absolute inset-y-0 right-0 w-12 flex items-center justify-center rounded-xl text-muted hover:opacity-80"
+              >
+                <svg id="icon-eye" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg id="icon-eye-off" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0112 5c6 0 9.5 7 9.5 7a15.6 15.6 0 01-3.2 4.1M6.5 6.9A15.8 15.8 0 002.5 12S6 19 12 19c1.5 0 2.8-.4 4-.9M9.9 9.9a3 3 0 004.2 4.2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="login-error" class="hidden p-3.5 rounded-xl text-caption font-semibold" style="background-color: var(--bg-error-soft); color: var(--color-error); border: 1px solid var(--color-error);"></div>
+
+          <button
+            id="login-btn" type="submit"
+            class="btn-primary-solid w-full py-4 px-6 rounded-xl shadow-sm flex items-center justify-center gap-2 text-base"
+          >
+            <span id="login-btn-label">Masuk</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. HALAMAN PILIH PAKET (DIPERBARUI LEBIH MENARIK) -->
+    <section id="view-packages" class="hidden space-y-7">
+      <!-- Judul Bagian -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 class="typo-h2 text-main">Pilih paket simulasi</h2>
+          <p class="text-muted mt-1">Mulai dari simulasi lengkap, atau fokus latihan di satu subtes.</p>
+        </div>
+        <span id="packages-count-badge" class="text-caption font-semibold text-muted tabular-figure">Menampilkan 5 paket</span>
+      </div>
+
+      <!-- Filter Kategori (klik lagi untuk menampilkan semua) -->
+      <nav aria-label="Filter kategori paket" class="-mt-1">
+        <div id="package-filter-tabs" class="grid grid-cols-4 w-full sm:inline-flex sm:w-auto sm:max-w-full items-center gap-1 p-1.5 rounded-2xl surface-card"></div>
+      </nav>
+
+      <!-- Grid Paket -->
+      <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Kartu dirender dinamis oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN PENGERJAAN SOAL -->
+    <section id="view-exam" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Kolom Soal & Pilihan Jawaban (8 Kolom di Desktop) -->
+        <div class="lg:col-span-8 surface-card rounded-2xl p-5 sm:p-7 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b" style="border-color: var(--border-color);">
+            <div class="flex items-center gap-3">
+              <span class="typo-h2 text-main">Soal nomor <span id="question-number" class="tabular-figure">1</span></span>
+              <span id="question-total-badge" class="text-caption font-medium px-3 py-1 rounded-lg surface-soft text-muted">
+                dari 6 soal
+              </span>
+            </div>
+            <span id="question-category-badge" class="px-3.5 py-1.5 rounded-xl text-caption font-bold">
+              TWK
+            </span>
+          </div>
+
+          <div id="question-text" class="question-prose text-main whitespace-pre-line">
+            Memuat pertanyaan...
+          </div>
+
+          <div id="options-container" class="space-y-3 pt-1">
+          </div>
+
+          <div class="pt-4 sm:pt-5 border-t flex flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-3" style="border-color: var(--border-color);">
+            <button
+              id="btn-prev"
+              type="button"
+              aria-label="Soal sebelumnya"
+              class="btn-secondary-outline px-3.5 sm:px-5 py-3 sm:py-3.5 rounded-xl disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center gap-2"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span class="hidden sm:inline">Sebelumnya</span>
+            </button>
+
+            <button
+              id="btn-doubt"
+              type="button"
+              class="flex-1 sm:flex-none px-3 sm:px-5 py-3 sm:py-3.5 rounded-xl border font-semibold text-[14px] sm:text-[15px] flex items-center justify-center gap-1.5 sm:gap-2 transition-colors"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+              </svg>
+              <span id="btn-doubt-label">Tandai ragu-ragu</span>
+            </button>
+
+            <button
+              id="btn-next"
+              type="button"
+              class="btn-primary-solid flex-1 sm:flex-none px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-sm"
+            >
+              <span id="btn-next-label">Selanjutnya</span>
+              <svg id="btn-next-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Panel Navigasi Nomor Soal (4 Kolom di Desktop) -->
+        <aside id="exam-aside" class="lg:col-span-4 surface-card rounded-2xl p-5 shadow-sm space-y-5">
+          <button type="button" class="sheet-close lg:hidden block mx-auto w-full pt-1 pb-2" aria-label="Tutup daftar soal"><span class="block mx-auto w-12 h-1.5 rounded-full" style="background-color: var(--border-color);"></span></button>
+          <p id="exam-package-title" class="text-caption font-semibold text-muted pb-3 border-b" style="border-color: var(--border-color);">Paket ujian</p>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="typo-h2 text-main">Navigasi soal</h2>
+            <span id="answered-counter" class="text-caption font-semibold px-3 py-1 rounded-lg" style="background-color: var(--color-primary-soft); color: var(--color-primary);">
+              0 / 6 terjawab
+            </span>
+          </div>
+
+          <div id="question-nav-grid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-5 gap-2 lg:gap-2.5">
+          </div>
+
+          <div class="pt-3 border-t flex flex-wrap lg:flex-col gap-x-4 gap-y-2 lg:space-y-0.5 text-[13px] lg:text-caption text-muted" style="border-color: var(--border-color);">
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-md inline-block shrink-0" style="background-color: var(--color-primary);"></span>
+              <span>Sudah dijawab</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-md inline-block shrink-0" style="background-color: var(--bg-warning-soft); border: 1.5px solid var(--color-warning);"></span>
+              <span>Ditandai ragu-ragu</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-md inline-block shrink-0 surface-soft"></span>
+              <span>Belum dijawab</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-1 gap-2.5">
+          <button
+            id="btn-finish-sidebar"
+            type="button"
+            class="btn-primary-solid w-full py-3 lg:py-3.5 px-3 lg:px-4 rounded-xl flex items-center justify-center gap-2"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Selesai ujian</span>
+          </button>
+
+          <button
+            id="btn-exit-exam"
+            type="button"
+            class="w-full py-3 px-3 lg:px-4 rounded-xl border font-semibold text-[15px] flex items-center justify-center gap-2 transition-colors hover:opacity-80"
+            style="background-color: var(--bg-card); border-color: var(--color-error); color: var(--color-error);"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            <span class="sm:hidden">Keluar</span><span class="hidden sm:inline">Keluar dari ujian</span>
+          </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. HALAMAN HASIL SKOR -->
+    <section id="view-result" class="hidden max-w-4xl mx-auto space-y-6">
+      <div class="surface-card rounded-2xl p-5 sm:p-8 shadow-sm text-center space-y-3 sm:space-y-4">
+        <span id="result-finish-reason" class="inline-block px-3.5 py-1 rounded-full text-caption font-semibold" style="background-color: var(--color-primary-soft); color: var(--color-primary);">
+          Simulasi selesai
+        </span>
+        <h1 class="typo-h1 text-main">Hasil Simulasi SKD CPNS</h1>
+        <p class="text-muted">
+          Paket: <strong id="result-package-name" class="text-main">Paket</strong>
+        </p>
+
+        <div class="max-w-xs mx-auto my-2 sm:my-4 p-4 sm:p-6 rounded-2xl surface-soft">
+          <span class="block text-caption font-semibold text-muted">Total skor perolehan</span>
+          <div class="mt-2 flex items-baseline justify-center gap-2">
+            <span id="result-total-score" class="text-4xl sm:text-5xl tabular-figure" style="color: var(--color-primary);">0</span>
+            <span id="result-max-score" class="text-lg font-bold text-muted tabular-figure">/ 30</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="typo-h2 text-main">Rincian skor per kategori</h2>
+        <div id="result-categories-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 pt-2">
+        <button
+          id="btn-open-review"
+          type="button"
+          class="btn-primary-solid px-6 py-3 sm:px-7 sm:py-4 rounded-xl shadow-sm flex items-center justify-center gap-2 text-base"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+          <span>Lihat pembahasan lengkap</span>
+        </button>
+
+        <button
+          id="btn-back-to-packages-from-result"
+          type="button"
+          class="btn-secondary-outline px-6 py-3 sm:px-7 sm:py-4 rounded-xl flex items-center justify-center gap-2 text-base"
+        >
+          <span>Kembali ke pilih paket</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. HALAMAN PEMBAHASAN SOAL -->
+    <section id="view-review" class="hidden space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <button
+          id="btn-back-to-result"
+          type="button"
+          class="btn-secondary-outline px-4 py-2.5 rounded-xl text-caption"
+        >
+          &larr; Kembali ke skor
+        </button>
+        <button
+          id="btn-back-to-packages-from-review"
+          type="button"
+          class="btn-primary-solid px-4 py-2.5 rounded-xl text-caption"
+        >
+          Pilih paket lain
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="review-single-container" class="lg:col-span-8 surface-card rounded-2xl p-5 sm:p-7 shadow-sm space-y-6">
+        </div>
+
+        <aside id="review-aside" class="lg:col-span-4 surface-card rounded-2xl p-5 shadow-sm space-y-5">
+          <button type="button" class="sheet-close lg:hidden block mx-auto w-full pt-1 pb-2" aria-label="Tutup daftar soal"><span class="block mx-auto w-12 h-1.5 rounded-full" style="background-color: var(--border-color);"></span></button>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="typo-h2 text-main">Navigasi pembahasan</h2>
+            <span id="review-summary-badge" class="text-caption font-semibold px-3 py-1 rounded-lg" style="background-color: var(--color-primary-soft); color: var(--color-primary);">
+              0 benar
+            </span>
+          </div>
+
+          <div id="review-nav-grid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-5 gap-2 lg:gap-2.5">
+          </div>
+
+          <div class="pt-3 border-t space-y-2.5 text-caption text-muted" style="border-color: var(--border-color);">
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-md inline-block shrink-0" style="background-color: var(--bg-success-soft); border: 1.5px solid var(--color-success);"></span>
+              <span>Benar (atau TKP 5 poin)</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-md inline-block shrink-0" style="background-color: var(--bg-warning-soft); border: 1.5px solid var(--color-warning);"></span>
+              <span>TKP poin menengah (3–4)</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-md inline-block shrink-0" style="background-color: var(--bg-error-soft); border: 1.5px solid var(--color-error);"></span>
+              <span>Salah, kosong, atau TKP 1–2</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL KONFIRMASI SELESAI UJIAN                                        -->
+  <!-- ===================================================================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="surface-card rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-xl space-y-5">
+      <div class="flex items-start gap-3.5">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--bg-warning-soft); color: var(--color-warning);">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="typo-h2 text-main">Konfirmasi selesai ujian</h2>
+          <p class="text-muted mt-1">
+            Apakah Anda yakin ingin mengakhiri sesi ujian ini sekarang?
+          </p>
+        </div>
+      </div>
+
+      <div id="confirm-warning-box" class="hidden p-4 rounded-xl text-caption space-y-1" style="background-color: var(--bg-warning-soft); color: var(--color-warning); border: 1px solid var(--color-warning);">
+      </div>
+
+      <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-2">
+        <button
+          id="btn-cancel-finish"
+          type="button"
+          class="btn-secondary-outline px-5 py-3 rounded-xl text-caption"
+        >
+          Periksa kembali
+        </button>
+        <button
+          id="btn-confirm-finish"
+          type="button"
+          class="btn-primary-solid px-5 py-3 rounded-xl text-caption"
+        >
+          Ya, selesaikan ujian
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL KONFIRMASI KELUAR DARI UJIAN (TANPA MENYIMPAN HASIL)            -->
+  <!-- ===================================================================== -->
+  <div id="exit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="surface-card rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-xl space-y-5">
+      <div class="flex items-start gap-3.5">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--bg-error-soft); color: var(--color-error);">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="typo-h2 text-main">Keluar dari ujian?</h2>
+          <p class="text-muted mt-1">
+            Jawaban dan waktu pengerjaan tidak akan disimpan, dan tidak ada skor yang dihitung. Untuk menilai jawaban Anda, pilih "Selesai ujian".
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-2">
+        <button id="btn-cancel-exit" type="button" class="btn-secondary-outline px-5 py-3 rounded-xl text-caption">
+          Lanjut mengerjakan
+        </button>
+        <button id="btn-confirm-exit" type="button" class="px-5 py-3 rounded-xl text-caption font-bold transition-opacity hover:opacity-90" style="background-color: var(--color-error); color: var(--text-on-primary);">
+          Ya, keluar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lembar navigasi nomor (HP): latar gelap + tombol melayang -->
+  <div id="sheet-backdrop"></div>
+  <button id="sheet-fab" type="button" aria-label="Buka daftar soal">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h4v4H4zM10 6h4v4h-4zM16 6h4v4h-4zM4 14h4v4H4zM10 14h4v4h-4z"/></svg>
+    <span id="sheet-fab-label">Daftar soal</span>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER SEDERHANA                                                      -->
+  <!-- ===================================================================== -->
+  <footer class="py-6 text-center text-caption text-muted">
+    Simulasi Tryout SKD CPNS &bull; Dirancang untuk kenyamanan membaca dan latihan mandiri
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIKA APLIKASI & DATABASE SOAL                                       -->
+  <!-- ===================================================================== -->
+  <script>
+    const QUESTIONS_DATA = []; // diisi dari sheet "soal" saat login
+
+    /**
+     * =========================================================================
+     * KONFIGURASI PAKET TRYOUT, IKON, & AKUN WARNA KATEGORI
+     * =========================================================================
+     */
+    const CATEGORY_STYLES = {
+      GABUNGAN: {
+        colorVar: "var(--cat-gabungan)",
+        softVar: "var(--cat-gabungan-soft)",
+        label: "Paket Tryout",
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>`
+      },
+      TWK: {
+        colorVar: "var(--cat-twk)",
+        softVar: "var(--cat-twk-soft)",
+        label: "Subtes TWK",
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" /></svg>`
+      },
+      TIU: {
+        colorVar: "var(--cat-tiu)",
+        softVar: "var(--cat-tiu-soft)",
+        label: "Subtes TIU",
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>`
+      },
+      TKP: {
+        colorVar: "var(--cat-tkp)",
+        softVar: "var(--cat-tkp-soft)",
+        label: "Subtes TKP",
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>`
+      }
+    };
+
+    const PACKAGES_CONFIG = []; // diisi dari sheet "paket" saat login
+
+
+    /**
+     * =========================================================================
+     * STATE APLIKASI
+     * =========================================================================
+     */
+    const state = {
+      user: {
+        name: "",
+        username: ""
+      },
+      currentPackage: null,
+      packageFilter: null,
+      examQuestions: [],
+      currentIndex: 0,
+      answers: {},
+      doubts: {},
+      timerInterval: null,
+      remainingSeconds: 0,
+      finishReason: "Selesai dikerjakan",
+      reviewIndex: 0
+    };
+
+    /**
+     * =========================================================================
+     * INISIALISASI TEMA
+     * =========================================================================
+     */
+    function initTheme() {
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem("skd_cpns_theme"); } catch (e) {}
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+      const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const isDark = savedTheme ? savedTheme === "dark" : systemPrefersDark;
+      updateThemeIcons(isDark);
+    }
+
+    function updateThemeIcons(isDark) {
+      const sunIcon = document.getElementById("icon-sun");
+      const moonIcon = document.getElementById("icon-moon");
+      if (!sunIcon || !moonIcon) return;
+      if (isDark) {
+        sunIcon.classList.remove("hidden");
+        moonIcon.classList.add("hidden");
+      } else {
+        sunIcon.classList.add("hidden");
+        moonIcon.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      const root = document.documentElement;
+      const current = root.getAttribute("data-theme");
+      const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const isCurrentlyDark = current ? current === "dark" : systemPrefersDark;
+      const next = isCurrentlyDark ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("skd_cpns_theme", next); } catch (e) {}
+      updateThemeIcons(next === "dark");
+    });
+
+    /**
+     * =========================================================================
+     * 1. NAVIGASI ANTAR HALAMAN & LOGIN
+     * =========================================================================
+     */
+    const VIEW_IDS = ["view-login", "view-packages", "view-exam", "view-result", "view-review"];
+
+    function closeSheet() {
+      ["exam-aside", "review-aside"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("sheet-open");
+      });
+      document.getElementById("sheet-backdrop").classList.remove("show");
+      document.body.classList.remove("sheet-is-open");
+    }
+
+    function openSheet() {
+      const id = document.body.classList.contains("in-review") ? "review-aside" : "exam-aside";
+      document.getElementById(id).classList.add("sheet-open");
+      document.getElementById("sheet-backdrop").classList.add("show");
+      document.body.classList.add("sheet-is-open");
+    }
+
+    document.getElementById("sheet-fab").addEventListener("click", openSheet);
+    document.getElementById("sheet-backdrop").addEventListener("click", closeSheet);
+    document.querySelectorAll(".sheet-close").forEach((b) => b.addEventListener("click", closeSheet));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
+
+    function showView(viewId) {
+      closeSheet();
+      document.body.classList.toggle("in-review", viewId === "view-review");
+      VIEW_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", id !== viewId);
+      });
+
+      document.body.classList.toggle("in-exam", viewId === "view-exam");
+      const timerBox = document.getElementById("header-timer-box");
+      if (timerBox) {
+        const inExam = viewId === "view-exam";
+        timerBox.classList.toggle("hidden", !inExam);
+        timerBox.classList.toggle("flex", inExam);
+      }
+      const userMenu = document.getElementById("user-menu");
+      if (userMenu) userMenu.classList.toggle("hidden", viewId !== "view-packages");
+      closeUserMenu();
+      window.scrollTo({ top: 0 });
+    }
+
+    function closeUserMenu() {
+      const panel = document.getElementById("user-menu-panel");
+      const btn = document.getElementById("user-menu-btn");
+      if (panel) panel.classList.add("hidden");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+
+    document.getElementById("user-menu-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const panel = document.getElementById("user-menu-panel");
+      const open = panel.classList.toggle("hidden") === false;
+      e.currentTarget.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#user-menu")) closeUserMenu();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeUserMenu(); });
+
+    /**
+     * KONFIGURASI DATABASE (Google Spreadsheet via Apps Script)
+     * Tempel URL Web App (berakhiran /exec) di bawah ini.
+     * Jika dikosongkan, aplikasi jalan dalam MODE DEMO (username: demo, password: demo123).
+     */
+    const API_URL = "https://script.google.com/macros/s/AKfycbz8UNtdKGbNEe62T-iPpwpgoCkSTwQLciv4dENYEtTqM3VaizJSAIXxy3ci-t3McgVonw/exec";
+
+    async function callApi(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    async function loginRequest(username, password) {
+      if (!API_URL) {
+        return username === "demo" && password === "demo123"
+          ? { ok: true, name: "Peserta Demo" }
+          : { ok: false, message: "Username atau password salah." };
+      }
+      return callApi({ action: "login", username, password });
+    }
+
+    function resetPasswordVisibility() {
+      const input = document.getElementById("input-password");
+      if (input.type === "text") document.getElementById("toggle-password").click();
+    }
+
+    document.getElementById("toggle-password").addEventListener("click", () => {
+      const input = document.getElementById("input-password");
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      const btn = document.getElementById("toggle-password");
+      btn.setAttribute("aria-pressed", String(show));
+      btn.setAttribute("aria-label", show ? "Sembunyikan password" : "Tampilkan password");
+      document.getElementById("icon-eye").classList.toggle("hidden", show);
+      document.getElementById("icon-eye-off").classList.toggle("hidden", !show);
+    });
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("input-username").value.trim().toLowerCase();
+      const password = document.getElementById("input-password").value;
+      const errorBox = document.getElementById("login-error");
+      const btn = document.getElementById("login-btn");
+      const label = document.getElementById("login-btn-label");
+
+      const showError = (msg) => {
+        errorBox.textContent = msg;
+        errorBox.classList.remove("hidden");
+      };
+
+      if (!username) return showError("Username wajib diisi.");
+      if (!password) return showError("Password wajib diisi.");
+
+      errorBox.classList.add("hidden");
+      btn.disabled = true;
+      label.textContent = "Memeriksa...";
+
+      try {
+        const result = await loginRequest(username, password);
+        if (!result.ok) return showError(result.message || "Username atau password salah.");
+        state.user = { name: result.name || username, username };
+        if (result.soal && result.soal.length) {
+          const fixNl = (t) => String(t || "").replace(/\r\n?/g, "\n").replace(/\\n/g, "\n").trim();
+          result.soal.forEach((q) => { q.question = fixNl(q.question); q.explanation = fixNl(q.explanation); });
+          QUESTIONS_DATA.splice(0, QUESTIONS_DATA.length, ...result.soal);
+        }
+        if (result.paket && result.paket.length) PACKAGES_CONFIG.splice(0, PACKAGES_CONFIG.length, ...result.paket);
+        document.getElementById("input-password").value = "";
+        resetPasswordVisibility();
+        renderPackagesView();
+        showView("view-packages");
+      } catch (err) {
+        showError("Tidak dapat terhubung ke server. Periksa koneksi internet Anda lalu coba lagi.");
+      } finally {
+        btn.disabled = false;
+        label.textContent = "Masuk";
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      stopTimer();
+      state.packageFilter = null;
+      state.user = { name: "", username: "" };
+      document.getElementById("login-form").reset();
+      resetPasswordVisibility();
+      showView("view-login");
+    });
+
+    /**
+     * =========================================================================
+     * 2. LOGIKA HALAMAN PILIH PAKET & FILTER NAVIGASI
+     * =========================================================================
+     */
+    function getInitials(name) {
+      if (!name) return "PS";
+      const parts = name.trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    const PACKAGE_FILTER_TABS = [
+      { id: "GABUNGAN", label: "Paket Tryout", short: "Tryout" },
+      { id: "TWK", label: "TWK" },
+      { id: "TIU", label: "TIU" },
+      { id: "TKP", label: "TKP" }
+    ];
+
+    // Tab awal = tab pertama yang punya paket (supaya tidak kosong bila paket GABUNGAN tidak ada)
+    function getDefaultFilter() {
+      const tab = PACKAGE_FILTER_TABS.find((t) => PACKAGES_CONFIG.some((p) => p.filterGroup === t.id));
+      return tab ? tab.id : "GABUNGAN";
+    }
+
+    function renderPackageFilterTabs() {
+      const box = document.getElementById("package-filter-tabs");
+      if (!box) return;
+      box.innerHTML = "";
+      const current = state.packageFilter || getDefaultFilter();
+      PACKAGE_FILTER_TABS.forEach((tab) => {
+        const active = current === tab.id;
+        const accent = CATEGORY_STYLES[tab.id].colorVar;
+        const count = PACKAGES_CONFIG.filter((p) => p.filterGroup === tab.id).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", String(active));
+        btn.className = "px-2 sm:px-4 py-2.5 rounded-xl text-[13px] sm:text-[14px] font-semibold whitespace-nowrap sm:shrink-0 flex items-center justify-center gap-1.5 sm:gap-2 transition-all active:scale-95";
+        btn.style.backgroundColor = active ? accent : "transparent";
+        btn.style.color = active ? "#fff" : "var(--text-secondary)";
+        btn.innerHTML = `<span>${tab.short ? `<span class="sm:hidden">${tab.short}</span><span class="hidden sm:inline">${tab.label}</span>` : tab.label}</span><span class="tabular-figure text-[12px] px-1.5 rounded-md" style="background:${active ? "rgba(255,255,255,0.22)" : "var(--bg-page)"};">${count}</span>`;
+        btn.addEventListener("click", () => {
+          state.packageFilter = tab.id;
+          renderPackagesView();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderPackagesView() {
+      document.getElementById("user-display-name").textContent = state.user.name;
+      document.getElementById("user-display-email").textContent = state.user.username;
+      document.getElementById("user-avatar-initials").textContent = getInitials(state.user.name);
+      document.getElementById("total-available-packages").textContent = `${PACKAGES_CONFIG.length} Paket CAT`;
+
+      renderPackageFilterTabs();
+      const activeFilter = state.packageFilter || getDefaultFilter();
+      const filteredPackages = PACKAGES_CONFIG.filter((p) => p.filterGroup === activeFilter);
+
+      const countBadge = document.getElementById("packages-count-badge");
+      if (countBadge) {
+        countBadge.textContent = `Menampilkan ${filteredPackages.length} paket`;
+      }
+
+      const grid = document.getElementById("packages-grid");
+      grid.innerHTML = "";
+
+      const ICON_CLOCK = `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>`;
+      const ICON_LIST = `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>`;
+      const ICON_STAR = `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/></svg>`;
+      const ICON_ARROW = `<svg class="w-5 h-5 arrow-slide" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>`;
+
+      filteredPackages.forEach((pkg, index) => {
+        const questionCount = getPackageQuestions(pkg).length;
+        const maxPoints = questionCount * 5;
+        const catStyle = CATEGORY_STYLES[pkg.colorKey] || CATEGORY_STYLES.GABUNGAN;
+        const [eyebrow, mainTitle] = pkg.title.includes(" — ") ? pkg.title.split(" — ") : ["", pkg.title];
+        const isRecommended = pkg.id === "GABUNGAN_1";
+
+        const card = document.createElement("article");
+        card.className = "package-card surface-card rounded-3xl p-5 sm:p-6 flex flex-col gap-5 relative";
+        card.style.setProperty("--accent", catStyle.colorVar);
+        card.style.animationDelay = `${index * 60}ms`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background-color: ${catStyle.softVar}; color: ${catStyle.colorVar};">
+                ${catStyle.icon}
+              </div>
+              <span class="px-3 py-1 rounded-full text-[13px] font-bold truncate" style="background-color: ${catStyle.softVar}; color: ${catStyle.colorVar};">${catStyle.label}</span>
+            </div>
+            ${isRecommended ? `<span class="px-2.5 py-1 rounded-full text-[12px] font-bold shrink-0" style="background-color: var(--bg-warning-soft); color: var(--color-warning);">★ Disarankan</span>` : ""}
+          </div>
+
+          <div class="flex-1">
+            ${eyebrow ? `<p class="text-[13px] font-semibold text-muted">${eyebrow}</p>` : ""}
+            <h3 class="text-[19px] font-bold text-main leading-snug mt-0.5">${mainTitle}</h3>
+            <p class="text-muted mt-2 text-[14px] leading-relaxed">${pkg.subtitle}</p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center p-3 rounded-2xl surface-soft tabular-figure">
+            <div><div class="flex justify-center text-muted">${ICON_LIST}</div><span class="block text-[15px] font-bold text-main mt-1">${questionCount}</span><span class="block text-[12px] text-muted">soal</span></div>
+            <div class="border-x" style="border-color: var(--border-color);"><div class="flex justify-center text-muted">${ICON_CLOCK}</div><span class="block text-[15px] font-bold text-main mt-1">${pkg.durationMinutes}</span><span class="block text-[12px] text-muted">menit</span></div>
+            <div><div class="flex justify-center text-muted">${ICON_STAR}</div><span class="block text-[15px] font-bold text-main mt-1">${maxPoints}</span><span class="block text-[12px] text-muted">poin maks</span></div>
+          </div>
+
+          <button type="button" class="start-btn w-full py-3.5 px-5 rounded-2xl font-bold text-base flex items-center justify-center gap-2 text-white shadow-sm transition-opacity hover:opacity-90 active:scale-[0.99]" style="background-color: ${catStyle.colorVar};">
+            <span>Mulai tryout</span>${ICON_ARROW}
+          </button>
+        `;
+
+        card.querySelector(".start-btn").addEventListener("click", () => startExam(pkg.id));
+        grid.appendChild(card);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 3. LOGIKA HALAMAN PENGERJAAN SOAL & TIMER
+     * =========================================================================
+     */
+    // Soal khusus paket (kolom paket_id di sheet) hanya masuk ke paket itu;
+    // soal tanpa paket_id masuk ke semua paket dengan kategori yang cocok.
+    function getPackageQuestions(pkg) {
+      const own = QUESTIONS_DATA.filter((q) => q.paketId === pkg.id);
+      if (own.length) return own;
+      return QUESTIONS_DATA.filter((q) => !q.paketId && pkg.categories.includes(q.category));
+    }
+
+    function startExam(packageId) {
+      const selectedPkg = PACKAGES_CONFIG.find((p) => p.id === packageId);
+      if (!selectedPkg) return;
+
+      state.currentPackage = selectedPkg;
+      state.examQuestions = getPackageQuestions(selectedPkg);
+      state.currentIndex = 0;
+      state.answers = {};
+      state.doubts = {};
+      state.finishReason = "Selesai dikerjakan";
+      state.remainingSeconds = selectedPkg.durationMinutes * 60;
+
+      document.getElementById("exam-package-title").textContent = selectedPkg.title;
+
+      renderCurrentQuestion();
+      renderNavigationGrid();
+      startTimer();
+      showView("view-exam");
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerDisplay();
+
+      state.timerInterval = setInterval(() => {
+        state.remainingSeconds -= 1;
+        updateTimerDisplay();
+
+        if (state.remainingSeconds <= 0) {
+          stopTimer();
+          state.finishReason = "Waktu ujian habis (otomatis selesai)";
+          closeConfirmFinishModal();
+          closeExitModal();
+          completeExam();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.max(0, Math.floor(state.remainingSeconds / 60));
+      const secs = Math.max(0, state.remainingSeconds % 60);
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+      const displayEl = document.getElementById("timer-display");
+      const timerBox = document.getElementById("header-timer-box");
+      displayEl.textContent = formatted;
+
+      if (state.remainingSeconds <= 60) {
+        timerBox.style.backgroundColor = "var(--bg-error-soft)";
+        timerBox.style.borderColor = "var(--color-error)";
+        timerBox.style.color = "var(--color-error)";
+      } else {
+        timerBox.style.backgroundColor = "var(--color-primary-soft)";
+        timerBox.style.borderColor = "var(--color-primary)";
+        timerBox.style.color = "var(--color-primary)";
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const total = state.examQuestions.length;
+      const q = state.examQuestions[state.currentIndex];
+      const userAnswer = state.answers[q.id] || null;
+      const isDoubt = Boolean(state.doubts[q.id]);
+      const catStyle = CATEGORY_STYLES[q.category] || CATEGORY_STYLES.TWK;
+
+      document.getElementById("question-number").textContent = state.currentIndex + 1;
+      document.getElementById("question-total-badge").textContent = `dari ${total} soal`;
+
+      const catBadge = document.getElementById("question-category-badge");
+      catBadge.textContent = getCategoryFullName(q.category);
+      catBadge.style.backgroundColor = catStyle.softVar;
+      catBadge.style.color = catStyle.colorVar;
+
+      document.getElementById("question-text").textContent = q.question;
+
+      const optionsContainer = document.getElementById("options-container");
+      optionsContainer.innerHTML = "";
+
+      q.options.forEach((opt) => {
+        const isSelected = userAnswer === opt.key;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full text-left p-4 sm:p-[18px] rounded-xl transition-all flex items-start gap-3.5";
+
+        if (isSelected) {
+          btn.style.backgroundColor = "var(--color-primary-soft)";
+          btn.style.border = "2px solid var(--color-primary)";
+        } else {
+          btn.style.backgroundColor = "var(--bg-page)";
+          btn.style.border = "1px solid var(--border-color)";
+        }
+
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-[15px] shrink-0 mt-0.5 tabular-figure" style="${
+            isSelected
+              ? "background-color: var(--color-primary); color: var(--text-on-primary);"
+              : "background-color: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary);"
+          }">
+            ${opt.key}
+          </span>
+          <span class="option-prose text-main pt-0.5">${opt.text}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          state.answers[q.id] = opt.key;
+          renderCurrentQuestion();
+          renderNavigationGrid();
+        });
+
+        optionsContainer.appendChild(btn);
+      });
+
+      document.getElementById("btn-prev").disabled = state.currentIndex === 0;
+
+      const doubtBtn = document.getElementById("btn-doubt");
+      const doubtLabel = document.getElementById("btn-doubt-label");
+      if (isDoubt) {
+        doubtBtn.style.backgroundColor = "var(--bg-warning-soft)";
+        doubtBtn.style.borderColor = "var(--color-warning)";
+        doubtBtn.style.borderWidth = "2px";
+        doubtBtn.style.color = "var(--color-warning)";
+        doubtLabel.innerHTML = '<span class="sm:hidden">Diragukan</span><span class="hidden sm:inline">Ditandai ragu-ragu</span>';
+      } else {
+        doubtBtn.style.backgroundColor = "var(--bg-card)";
+        doubtBtn.style.borderColor = "var(--color-warning)";
+        doubtBtn.style.borderWidth = "1px";
+        doubtBtn.style.color = "var(--color-warning)";
+        doubtLabel.innerHTML = '<span class="sm:hidden">Ragu-ragu</span><span class="hidden sm:inline">Tandai ragu-ragu</span>';
+      }
+
+      const nextLabel = document.getElementById("btn-next-label");
+      if (state.currentIndex === total - 1) {
+        nextLabel.textContent = "Selesai ujian";
+      } else {
+        nextLabel.textContent = "Selanjutnya";
+      }
+    }
+
+    function renderNavigationGrid() {
+      const grid = document.getElementById("question-nav-grid");
+      grid.innerHTML = "";
+
+      let answeredCount = 0;
+
+      state.examQuestions.forEach((q, idx) => {
+        const isAnswered = Boolean(state.answers[q.id]);
+        const isDoubt = Boolean(state.doubts[q.id]);
+        const isActive = idx === state.currentIndex;
+
+        if (isAnswered) answeredCount++;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+        btn.className = "h-10 lg:h-11 rounded-xl text-[14px] lg:text-[15px] font-bold transition-all flex items-center justify-center tabular-figure";
+
+        if (isDoubt) {
+          btn.style.backgroundColor = "var(--bg-warning-soft)";
+          btn.style.color = "var(--color-warning)";
+          btn.style.border = "1.5px solid var(--color-warning)";
+        } else if (isAnswered) {
+          btn.style.backgroundColor = "var(--color-primary)";
+          btn.style.color = "var(--text-on-primary)";
+          btn.style.border = "1.5px solid var(--color-primary)";
+        } else {
+          btn.style.backgroundColor = "var(--bg-page)";
+          btn.style.color = "var(--text-primary)";
+          btn.style.border = "1px solid var(--border-color)";
+        }
+
+        if (isActive) {
+          btn.style.boxShadow = "0 0 0 2px var(--bg-card), 0 0 0 4px var(--color-primary)";
+        }
+
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          renderCurrentQuestion();
+          renderNavigationGrid();
+          closeSheet();
+        });
+
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("answered-counter").textContent = `${answeredCount} / ${state.examQuestions.length} terjawab`;
+      document.getElementById("sheet-fab-label").textContent = `Daftar soal · ${answeredCount}/${state.examQuestions.length}`;
+    }
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderCurrentQuestion();
+        renderNavigationGrid();
+      }
+    });
+
+    document.getElementById("btn-doubt").addEventListener("click", () => {
+      const q = state.examQuestions[state.currentIndex];
+      state.doubts[q.id] = !state.doubts[q.id];
+      renderCurrentQuestion();
+      renderNavigationGrid();
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (state.currentIndex < state.examQuestions.length - 1) {
+        state.currentIndex += 1;
+        renderCurrentQuestion();
+        renderNavigationGrid();
+      } else {
+        openConfirmFinishModal();
+      }
+    });
+
+    document.getElementById("btn-finish-sidebar").addEventListener("click", () => {
+      openConfirmFinishModal();
+    });
+
+    /**
+     * =========================================================================
+     * MODAL KONFIRMASI SELESAI UJIAN
+     * =========================================================================
+     */
+    function openConfirmFinishModal() {
+      closeSheet();
+      const modal = document.getElementById("confirm-modal");
+      const warningBox = document.getElementById("confirm-warning-box");
+
+      let unansweredCount = 0;
+      let doubtCount = 0;
+
+      state.examQuestions.forEach((q) => {
+        if (!state.answers[q.id]) unansweredCount++;
+        if (state.doubts[q.id]) doubtCount++;
+      });
+
+      if (unansweredCount > 0 || doubtCount > 0) {
+        const messages = [];
+        if (unansweredCount > 0) {
+          messages.push(`• Masih ada <strong>${unansweredCount} soal</strong> yang belum dijawab.`);
+        }
+        if (doubtCount > 0) {
+          messages.push(`• Masih ada <strong>${doubtCount} soal</strong> yang ditandai ragu-ragu.`);
+        }
+        warningBox.innerHTML = messages.join("<br>");
+        warningBox.classList.remove("hidden");
+      } else {
+        warningBox.classList.add("hidden");
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeConfirmFinishModal() {
+      const modal = document.getElementById("confirm-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    /**
+     * KELUAR DARI UJIAN (tanpa skor): hentikan timer, buang jawaban, kembali ke pilih paket
+     */
+    function openExitModal() {
+      closeSheet();
+      const modal = document.getElementById("exit-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeExitModal() {
+      const modal = document.getElementById("exit-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("btn-exit-exam").addEventListener("click", openExitModal);
+    document.getElementById("btn-cancel-exit").addEventListener("click", closeExitModal);
+    document.getElementById("btn-confirm-exit").addEventListener("click", () => {
+      closeExitModal();
+      closeConfirmFinishModal();
+      stopTimer();
+      state.currentPackage = null;
+      state.examQuestions = [];
+      state.currentIndex = 0;
+      state.answers = {};
+      state.doubts = {};
+      renderPackagesView();
+      showView("view-packages");
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeExitModal(); });
+
+    document.getElementById("btn-cancel-finish").addEventListener("click", closeConfirmFinishModal);
+    document.getElementById("btn-confirm-finish").addEventListener("click", () => {
+      closeConfirmFinishModal();
+      state.finishReason = "Selesai dikerjakan";
+      completeExam();
+    });
+
+    /**
+     * =========================================================================
+     * 4. PERHITUNGAN SKOR & HALAMAN HASIL
+     * =========================================================================
+     */
+    function calculateScores() {
+      let totalScore = 0;
+      let maxTotalScore = 0;
+
+      const categoryStats = {};
+      state.currentPackage.categories.forEach((cat) => {
+        categoryStats[cat] = {
+          category: cat,
+          fullName: getCategoryFullName(cat),
+          score: 0,
+          maxScore: 0,
+          questionCount: 0,
+          correctCount: 0,
+          wrongCount: 0,
+          unansweredCount: 0
+        };
+      });
+
+      state.examQuestions.forEach((q) => {
+        const stat = categoryStats[q.category];
+        const userAns = state.answers[q.id] || null;
+        stat.questionCount += 1;
+        stat.maxScore += 5;
+        maxTotalScore += 5;
+
+        if (!userAns) {
+          stat.unansweredCount += 1;
+          return;
+        }
+
+        if (q.category === "TKP") {
+          const chosenOption = q.options.find((o) => o.key === userAns);
+          const earned = chosenOption ? Number(chosenOption.points || 0) : 0;
+          stat.score += earned;
+          totalScore += earned;
+        } else {
+          if (userAns === q.correctKey) {
+            stat.score += 5;
+            totalScore += 5;
+            stat.correctCount += 1;
+          } else {
+            stat.wrongCount += 1;
+          }
+        }
+      });
+
+      return { totalScore, maxTotalScore, categoryStats };
+    }
+
+    function completeExam() {
+      stopTimer();
+      const { totalScore, maxTotalScore, categoryStats } = calculateScores();
+
+      if (API_URL) {
+        const cs = categoryStats;
+        const sc = (k) => (cs[k] ? cs[k].score : "");
+        const sum = (f) => Object.values(cs).reduce((t, c) => t + c[f], 0);
+        callApi({
+          action: "saveResult",
+          username: state.user.username,
+          nama: state.user.name,
+          paket_id: state.currentPackage.id,
+          skor_total: totalScore,
+          skor_maks: maxTotalScore,
+          skor_twk: sc("TWK"),
+          skor_tiu: sc("TIU"),
+          skor_tkp: sc("TKP"),
+          benar: sum("correctCount"),
+          salah: sum("wrongCount"),
+          kosong: sum("unansweredCount"),
+          durasi_detik: state.currentPackage.durationMinutes * 60 - state.remainingSeconds,
+          alasan_selesai: state.finishReason
+        }).catch(() => {});
+      }
+
+      document.getElementById("result-finish-reason").textContent = state.finishReason;
+      document.getElementById("result-package-name").textContent = state.currentPackage.title;
+      document.getElementById("result-total-score").textContent = totalScore;
+      document.getElementById("result-max-score").textContent = `/ ${maxTotalScore}`;
+
+      const grid = document.getElementById("result-categories-grid");
+      grid.innerHTML = "";
+
+      const catList = Object.values(categoryStats);
+      grid.className = catList.length === 1
+        ? "grid grid-cols-1 max-w-md mx-auto gap-4"
+        : "grid grid-cols-1 md:grid-cols-3 gap-4";
+
+      catList.forEach((stat) => {
+        const catStyle = CATEGORY_STYLES[stat.category] || CATEGORY_STYLES.TWK;
+        const card = document.createElement("div");
+        card.className = "surface-card rounded-2xl p-4 sm:p-5 shadow-sm space-y-2 sm:space-y-3";
+        card.style.borderTop = `4px solid ${catStyle.colorVar}`;
+
+        const detailHtml = stat.category === "TKP"
+          ? `
+            <div class="flex justify-between text-caption text-muted">
+              <span>Terjawab: ${stat.questionCount - stat.unansweredCount} soal</span>
+              <span>Kosong: ${stat.unansweredCount} soal</span>
+            </div>
+            <p class="text-caption text-muted">Bobot 1–5 poin per opsi</p>
+          `
+          : `
+            <div class="flex justify-between text-caption font-semibold">
+              <span style="color: var(--color-success);">Benar: ${stat.correctCount}</span>
+              <span style="color: var(--color-error);">Salah: ${stat.wrongCount}</span>
+              <span class="text-muted">Kosong: ${stat.unansweredCount}</span>
+            </div>
+          `;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between md:flex-col md:items-start md:justify-start gap-2 md:gap-3">
+            <div class="flex items-center gap-2 md:w-full md:justify-between">
+              <span class="px-3 py-1 rounded-lg text-caption font-bold" style="background-color: ${catStyle.softVar}; color: ${catStyle.colorVar};">
+                ${stat.category}
+              </span>
+              <span class="text-caption font-medium text-muted tabular-figure">${stat.questionCount} soal</span>
+            </div>
+            <div>
+              <p class="hidden md:block text-caption text-muted line-clamp-1">${stat.fullName}</p>
+              <div class="md:mt-1.5 flex items-baseline gap-1.5">
+                <span class="text-2xl md:text-3xl tabular-figure" style="color: ${catStyle.colorVar};">${stat.score}</span>
+                <span class="text-caption font-semibold text-muted tabular-figure">/ ${stat.maxScore} poin</span>
+              </div>
+            </div>
+          </div>
+          <div class="pt-2 sm:pt-3 border-t space-y-1" style="border-color: var(--border-color);">
+            ${detailHtml}
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      showView("view-result");
+    }
+
+    document.getElementById("btn-open-review").addEventListener("click", () => {
+      state.reviewIndex = 0;
+      renderReviewView();
+      showView("view-review");
+    });
+
+    document.getElementById("btn-back-to-packages-from-result").addEventListener("click", () => {
+      renderPackagesView();
+      showView("view-packages");
+    });
+
+    document.getElementById("btn-back-to-result").addEventListener("click", () => {
+      showView("view-result");
+    });
+
+    document.getElementById("btn-back-to-packages-from-review").addEventListener("click", () => {
+      renderPackagesView();
+      showView("view-packages");
+    });
+
+    /**
+     * =========================================================================
+     * 5. LOGIKA HALAMAN PEMBAHASAN SOAL
+     * =========================================================================
+     */
+    function getQuestionReviewStatus(q) {
+      const userAns = state.answers[q.id] || null;
+      const isTKP = q.category === "TKP";
+
+      if (!userAns) return "wrong";
+
+      if (isTKP) {
+        const chosenOpt = q.options.find((o) => o.key === userAns);
+        const pts = chosenOpt ? Number(chosenOpt.points || 0) : 0;
+        if (pts === 5) return "correct";
+        if (pts >= 3) return "medium";
+        return "wrong";
+      }
+
+      return userAns === q.correctKey ? "correct" : "wrong";
+    }
+
+    function renderReviewNavigationGrid() {
+      const navGrid = document.getElementById("review-nav-grid");
+      const summaryBadge = document.getElementById("review-summary-badge");
+      navGrid.innerHTML = "";
+
+      let optimalCount = 0;
+
+      state.examQuestions.forEach((q, idx) => {
+        const status = getQuestionReviewStatus(q);
+        const isActive = idx === state.reviewIndex;
+
+        if (status === "correct") optimalCount++;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+        btn.className = "h-10 lg:h-11 rounded-xl text-[14px] lg:text-[15px] font-bold transition-all flex items-center justify-center tabular-figure";
+
+        if (status === "correct") {
+          btn.style.backgroundColor = "var(--bg-success-soft)";
+          btn.style.color = "var(--color-success)";
+          btn.style.border = "1.5px solid var(--color-success)";
+        } else if (status === "medium") {
+          btn.style.backgroundColor = "var(--bg-warning-soft)";
+          btn.style.color = "var(--color-warning)";
+          btn.style.border = "1.5px solid var(--color-warning)";
+        } else {
+          btn.style.backgroundColor = "var(--bg-error-soft)";
+          btn.style.color = "var(--color-error)";
+          btn.style.border = "1.5px solid var(--color-error)";
+        }
+
+        if (isActive) {
+          btn.style.boxShadow = "0 0 0 2px var(--bg-card), 0 0 0 4px var(--color-primary)";
+        }
+
+        btn.addEventListener("click", () => {
+          state.reviewIndex = idx;
+          renderReviewView();
+          closeSheet();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        navGrid.appendChild(btn);
+      });
+
+      summaryBadge.textContent = `${optimalCount} / ${state.examQuestions.length} tepat`;
+      document.getElementById("sheet-fab-label").textContent = "Daftar soal";
+    }
+
+    function renderReviewView() {
+      const total = state.examQuestions.length;
+      if (total === 0) return;
+
+      const idx = state.reviewIndex;
+      const q = state.examQuestions[idx];
+      const userAns = state.answers[q.id] || null;
+      const isTKP = q.category === "TKP";
+      const catStyle = CATEGORY_STYLES[q.category] || CATEGORY_STYLES.TWK;
+
+      renderReviewNavigationGrid();
+
+      let statusBadgeHtml = "";
+      if (!userAns) {
+        statusBadgeHtml = `<span class="px-3.5 py-1.5 rounded-xl text-caption font-bold" style="background-color: var(--bg-error-soft); color: var(--color-error);">Tidak dijawab (0 poin)</span>`;
+      } else if (isTKP) {
+        const chosenOpt = q.options.find((o) => o.key === userAns);
+        const pts = chosenOpt ? chosenOpt.points : 0;
+        if (pts === 5) {
+          statusBadgeHtml = `<span class="px-3.5 py-1.5 rounded-xl text-caption font-bold tabular-figure" style="background-color: var(--bg-success-soft); color: var(--color-success);">Jawaban Anda: ${userAns} (${pts} poin maksimal)</span>`;
+        } else if (pts >= 3) {
+          statusBadgeHtml = `<span class="px-3.5 py-1.5 rounded-xl text-caption font-bold tabular-figure" style="background-color: var(--bg-warning-soft); color: var(--color-warning);">Jawaban Anda: ${userAns} (${pts} poin)</span>`;
+        } else {
+          statusBadgeHtml = `<span class="px-3.5 py-1.5 rounded-xl text-caption font-bold tabular-figure" style="background-color: var(--bg-error-soft); color: var(--color-error);">Jawaban Anda: ${userAns} (${pts} poin)</span>`;
+        }
+      } else if (userAns === q.correctKey) {
+        statusBadgeHtml = `<span class="px-3.5 py-1.5 rounded-xl text-caption font-bold tabular-figure" style="background-color: var(--bg-success-soft); color: var(--color-success);">Jawaban benar (+5 poin)</span>`;
+      } else {
+        statusBadgeHtml = `<span class="px-3.5 py-1.5 rounded-xl text-caption font-bold tabular-figure" style="background-color: var(--bg-error-soft); color: var(--color-error);">Jawaban salah (0 poin)</span>`;
+      }
+
+      const optionsHtml = q.options.map((opt) => {
+        const isUserChoice = userAns === opt.key;
+        const isCorrectChoice = !isTKP && q.correctKey === opt.key;
+        const isHighestTKP = isTKP && opt.points === 5;
+
+        let inlineBoxStyle = "background-color: var(--bg-page); border: 1px solid var(--border-color);";
+        let badgeTags = "";
+
+        if (isCorrectChoice || isHighestTKP) {
+          inlineBoxStyle = "background-color: var(--bg-success-soft); border: 2px solid var(--color-success);";
+        } else if (isUserChoice && !isTKP && !isCorrectChoice) {
+          inlineBoxStyle = "background-color: var(--bg-error-soft); border: 2px solid var(--color-error);";
+        } else if (isUserChoice && isTKP) {
+          inlineBoxStyle = opt.points >= 3
+            ? "background-color: var(--bg-warning-soft); border: 2px solid var(--color-warning);"
+            : "background-color: var(--bg-error-soft); border: 2px solid var(--color-error);";
+        }
+
+        if (isUserChoice) {
+          badgeTags += `<span class="px-2.5 py-0.5 rounded-md text-caption font-bold" style="background-color: var(--color-primary); color: var(--text-on-primary);">Jawaban Anda</span>`;
+        }
+        if (isCorrectChoice) {
+          badgeTags += `<span class="px-2.5 py-0.5 rounded-md text-caption font-bold" style="background-color: var(--color-success); color: var(--text-on-primary);">Kunci jawaban</span>`;
+        }
+        if (isTKP) {
+          const pointStyle = opt.points === 5
+            ? "background-color: var(--color-success); color: var(--text-on-primary);"
+            : "background-color: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary);";
+          badgeTags += `<span class="px-2.5 py-0.5 rounded-md text-caption font-bold tabular-figure" style="${pointStyle}">${opt.points} poin</span>`;
+        }
+
+        return `
+          <div class="p-3.5 sm:p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="${inlineBoxStyle}">
+            <div class="flex items-start gap-3">
+              <span class="w-8 h-8 rounded-lg font-bold text-[15px] flex items-center justify-center shrink-0 mt-0.5 surface-card text-main tabular-figure">
+                ${opt.key}
+              </span>
+              <span class="option-prose text-main pt-0.5">${opt.text}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 sm:justify-end shrink-0 pl-11 sm:pl-0">
+              ${badgeTags}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const container = document.getElementById("review-single-container");
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b" style="border-color: var(--border-color);">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="typo-h2 text-main">Pembahasan soal <span class="tabular-figure">${idx + 1}</span></span>
+            <span class="text-caption font-medium px-3 py-1 rounded-lg surface-soft text-muted">
+              dari ${total} soal
+            </span>
+            <span class="px-3 py-1 rounded-lg text-caption font-bold" style="background-color: ${catStyle.softVar}; color: ${catStyle.colorVar};">
+              ${q.category}
+            </span>
+          </div>
+          ${statusBadgeHtml}
+        </div>
+
+        <p class="question-prose text-main whitespace-pre-line">${q.question}</p>
+
+        <div class="space-y-3">
+          ${optionsHtml}
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-xl space-y-1.5" style="background-color: var(--color-primary-soft); border: 1px solid var(--border-color);">
+          <div class="flex items-center gap-2 text-[15px] font-bold" style="color: var(--color-primary);">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Penjelasan pembahasan</span>
+          </div>
+          <p class="explain-prose text-main leading-relaxed whitespace-pre-line" style="max-width: 75ch;">${q.explanation}</p>
+        </div>
+
+        <div class="pt-4 sm:pt-5 border-t flex flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-3" style="border-color: var(--border-color);">
+          <button
+            id="btn-review-prev"
+            aria-label="Pembahasan sebelumnya"
+            type="button"
+            ${idx === 0 ? "disabled" : ""}
+            class="btn-secondary-outline px-3.5 sm:px-5 py-3 sm:py-3.5 rounded-xl disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center gap-2"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span class="hidden sm:inline">Pembahasan sebelumnya</span>
+          </button>
+
+          <button
+            id="btn-review-next"
+            type="button"
+            class="btn-primary-solid flex-1 sm:flex-none px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-sm"
+          >
+            <span class="sm:hidden">${idx === total - 1 ? "Ke skor" : "Selanjutnya"}</span><span class="hidden sm:inline">${idx === total - 1 ? "Selesai tinjauan (kembali ke skor)" : "Pembahasan selanjutnya"}</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      `;
+
+      document.getElementById("btn-review-prev").addEventListener("click", () => {
+        if (state.reviewIndex > 0) {
+          state.reviewIndex -= 1;
+          renderReviewView();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("btn-review-next").addEventListener("click", () => {
+        if (state.reviewIndex < total - 1) {
+          state.reviewIndex += 1;
+          renderReviewView();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          showView("view-result");
+        }
+      });
+    }
+
+    function getCategoryFullName(code) {
+      const map = {
+        TWK: "TWK — Tes Wawasan Kebangsaan",
+        TIU: "TIU — Tes Intelegensia Umum",
+        TKP: "TKP — Tes Karakteristik Pribadi"
+      };
+      return map[code] || code;
+    }
+
+    initTheme();
+  
+    /**
+     * TOMBOL BACK ANDROID (aktif hanya di dalam aplikasi Android / Capacitor)
+     */
+    (function () {
+      const App = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+      if (!App) return;
+      const shown = (id) => {
+        const el = document.getElementById(id);
+        return Boolean(el) && !el.classList.contains("hidden");
+      };
+      App.addListener("backButton", () => {
+        if (shown("exit-modal")) return closeExitModal();
+        if (shown("confirm-modal")) return closeConfirmFinishModal();
+        if (shown("view-exam")) return openExitModal();
+        if (shown("view-review")) return document.getElementById("btn-back-to-result").click();
+        if (shown("view-result")) return document.getElementById("btn-back-to-packages-from-result").click();
+        App.exitApp();
+      });
+    })();
+  </script>
+</body>
+</html>
